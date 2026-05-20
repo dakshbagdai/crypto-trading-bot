@@ -14,10 +14,10 @@ api.interceptors.response.use(
 );
 
 export const inventoryApi = {
-  getAll: (params?: Record<string, unknown>) => api.get('/inventory', { params }),
+  getAll: (params?: Record<string, unknown>) => api.get('/inventory/', { params }),
   getById: (id: number) => api.get(`/inventory/${id}`),
   getStats: () => api.get('/inventory/stats'),
-  create: (data: unknown) => api.post('/inventory', data),
+  create: (data: unknown) => api.post('/inventory/', data),
   update: (id: number, data: unknown) => api.put(`/inventory/${id}`, data),
   delete: (id: number) => api.delete(`/inventory/${id}`),
   addMovement: (id: number, data: unknown) => api.post(`/inventory/${id}/movement`, data),
@@ -25,10 +25,10 @@ export const inventoryApi = {
 };
 
 export const invoicesApi = {
-  getAll: (params?: Record<string, unknown>) => api.get('/invoices', { params }),
+  getAll: (params?: Record<string, unknown>) => api.get('/invoices/', { params }),
   getStats: () => api.get('/invoices/stats'),
   getById: (id: number) => api.get(`/invoices/${id}`),
-  create: (data: unknown) => api.post('/invoices', data),
+  create: (data: unknown) => api.post('/invoices/', data),
   update: (id: number, data: unknown) => api.put(`/invoices/${id}`, data),
   delete: (id: number) => api.delete(`/invoices/${id}`),
   markPaid: (id: number) => api.post(`/invoices/${id}/pay`),
